@@ -1,19 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:visibility="visible"
+    tools:visibility="visible">
 
     <TextView
         android:id="@+id/textView"
-        android:layout_width="237dp"
-        android:layout_height="148dp"
-        android:paddingTop="?attr/dialogPreferredPadding"
-        android:text="Kuchin-Toriev"
-        android:textAlignment="viewEnd"
-        android:textColor="@color/white"
-        android:textSize="34sp"
-        android:visibility="visible"
-        tools:visibility="visible" />
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginTop="340dp"
+        android:text="Kuchin_Toriev"
+        android:textSize="24sp" />
 </LinearLayout>
