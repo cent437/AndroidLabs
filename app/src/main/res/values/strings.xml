@@ -1,3 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Lab1</string>
+
+    <!-- HelloActivity -->
+    <string name="hello_logo">0xdeadbeef</string>
+    <string name="hint_email">E-mail</string>
+    <string name="hint_password">Password</string>
+    <string name="btn_enter">Войти</string>
+    <string name="no_account">Ещё нет аккаунта?</string>
+    <string name="btn_register">Зарегистрироваться</string>
+    <string name="btn_exit">Выход</string>
+    <string name="error_fill_email_password">Заполните email и пароль</string>
+
+    <!-- RegisterActivity -->
+    <string name="register_title">Регистрация</string>
+    <string name="hint_email_reg">E-mail</string>
+    <string name="hint_password_reg">Пароль</string>
+    <string name="btn_back">Назад</string>
+    <string name="error_empty_email">Введите email</string>
+    <string name="error_empty_password">Введите пароль</string>
+
+    <!-- EnteredActivity -->
+    <string name="btn_profile">Профиль</string>
+    <string name="btn_settings">Настройки</string>
+    <string name="btn_bug_report">Сообщить о проблеме</string>
+    <string name="btn_logout">Выйти из аккаунта</string>
+
+    <!-- ProfileActivity -->
+    <string name="profile_title">Профиль</string>
+    <string name="profile_email_label">Email:</string>
+    <string name="profile_no_email">—</string>
+
+    <!-- SettingsActivity -->
+    <string name="btn_toggle_theme">Сменить тему (День/Ночь)</string>
 </resources>
