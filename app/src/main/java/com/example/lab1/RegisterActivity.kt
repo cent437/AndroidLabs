@@ -5,6 +5,9 @@ import android.os.Bundle
 import android.util.Log
 import android.widget.Button
 import android.widget.EditText
+import android.widget.ImageView
+import android.widget.RadioButton
+import android.widget.RadioGroup
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
@@ -14,8 +17,8 @@ class RegisterActivity : AppCompatActivity() {
 
     companion object {
         private const val TAG = "RegisterActivity"
-        private const val KEY_EMAIL = "email"
-        private const val KEY_PASSWORD = "password"
+        private const val Email = ""
+        private const val Passwd = ""
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -32,15 +35,25 @@ class RegisterActivity : AppCompatActivity() {
 
         val etEmail = findViewById<EditText>(R.id.etEmail)
         val etPassword = findViewById<EditText>(R.id.etPassword)
+        val etFIO = findViewById<EditText>(R.id.etFIO)
+        val etDateOfBirth = findViewById<EditText>(R.id.etDateOfBirth)
+
+        val rbMale = findViewById<RadioButton>(R.id.rbMale)
+        val rbFemale = findViewById<RadioButton>(R.id.rbFemale)
+        val ivAvatar = findViewById<ImageView>(R.id.ivAvatar)
 
         if (savedInstanceState != null) {
-            etEmail.setText(savedInstanceState.getString(KEY_EMAIL, ""))
-            etPassword.setText(savedInstanceState.getString(KEY_PASSWORD, ""))
+            etEmail.setText(savedInstanceState.getString(Email, ""))
+            etPassword.setText(savedInstanceState.getString(Passwd, ""))
+            etFIO.setText(savedInstanceState.getString(Email, ""))
+            etDateOfBirth.setText(savedInstanceState.getString(Passwd, ""))
         }
 
         findViewById<Button>(R.id.btnRegister).setOnClickListener {
             val email = etEmail.text.toString().trim()
             val password = etPassword.text.toString().trim()
+            val fio = etFIO.text.toString().trim()
+            val dob = etDateOfBirth.text.toString().trim()
 
             if (email.isEmpty()) {
                 etEmail.error = getString(R.string.error_empty_email)
@@ -55,7 +68,15 @@ class RegisterActivity : AppCompatActivity() {
 
             val intent = Intent(this, EnteredActivity::class.java).apply {
                 putExtra("email", email)
+                putExtra("fio", fio)
+                putExtra("DateOfBirth", dob)
+                if (rbMale.isChecked)
+                {putExtra("Gender", rbMale.text)}
+                else if (rbFemale.isChecked)
+                {putExtra("Gender", rbFemale.text)}
+                else {putExtra("Gender", "not set")}
             }
+
             startActivity(intent)
             finish()
         }
@@ -101,7 +122,7 @@ class RegisterActivity : AppCompatActivity() {
         val etEmail = findViewById<EditText>(R.id.etEmail)
         val etPassword = findViewById<EditText>(R.id.etPassword)
 
-        outState.putString(KEY_EMAIL, etEmail.text.toString())
-        outState.putString(KEY_PASSWORD, etPassword.text.toString())
+        outState.putString(Email, etEmail.text.toString())
+        outState.putString(Passwd, etPassword.text.toString())
     }
 }

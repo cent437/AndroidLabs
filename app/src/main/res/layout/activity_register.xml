@@ -5,7 +5,8 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".RegisterActivity">
+    tools:context=".RegisterActivity"
+    tools:ignore="HardcodedText">
 
     <ScrollView
         android:layout_width="0dp"
@@ -45,6 +46,57 @@
                 android:hint="@string/hint_password_reg"
                 android:inputType="textPassword" />
 
+            <EditText
+                android:id="@+id/etFIO"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="ФИО"
+                android:inputType=""
+                tools:ignore="HardcodedText" />
+
+            <EditText
+                android:id="@+id/etDateOfBirth"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Дата рождения"
+                android:inputType="date"
+                android:autofillHints="00.00.0000"
+                tools:ignore="HardcodedText" />
+            <RadioGroup
+                android:id="@+id/rgGender"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                >
+                <RadioButton
+                    android:id="@+id/rbMale"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Мужской"/>
+                <RadioButton
+                    android:id="@+id/rbFemale"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="Женский"/>
+            </RadioGroup>
+
+            <ImageView
+                android:id="@+id/ivAvatar"
+                android:layout_width="150dp"
+                android:layout_height="150dp"
+                android:layout_marginBottom="24dp"
+                android:background="#E0E0E0"
+                android:contentDescription="Выбранное изображение"
+                android:scaleType="centerCrop" />
+
+            <Button
+                android:id="@+id/btnPickImage"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Выбрать изображение" />
+
+
+
             <Button
                 android:id="@+id/btnRegister"
                 android:layout_width="match_parent"
@@ -57,6 +109,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:text="@string/btn_back" />
+
 
         </LinearLayout>
     </ScrollView>
