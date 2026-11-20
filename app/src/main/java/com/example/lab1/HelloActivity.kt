@@ -12,8 +12,12 @@ class HelloActivity : Activity() {
 
     companion object {
         private const val TAG = "HelloActivity"
-        private const val KEY_EMAIL = "email"
-        private const val KEY_PASSWORD = "password"
+        public val KEY_FIO = "Fio"
+        public val KEY_EMAIL = "Email"
+        public val KEY_PASSWORD = "Passwd"
+        public val KEY_DATE = "DateOfBirth"
+        public val KEY_GENDER = "Gender"
+        public val list : ArrayList<String> = ArrayList();
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

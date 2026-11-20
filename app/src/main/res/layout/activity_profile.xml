@@ -38,9 +38,45 @@
             android:textSize="18sp"
             android:textIsSelectable="true" />
 
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="ФИО:" />
+        <TextView
+            android:id="@+id/tvFio"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:textIsSelectable="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Дата рождения:" />
+        <TextView
+            android:id="@+id/tvDoB"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:textIsSelectable="true" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="Пол:"/>
+        <TextView
+            android:id="@+id/tvGender"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="18sp"
+            android:textIsSelectable="true" />
         <Space
             android:layout_width="match_parent"
-            android:layout_height="0dp"
+            android:layout_height="263dp"
             android:layout_weight="1" />
 
         <Button
