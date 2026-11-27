@@ -17,7 +17,7 @@ class HelloActivity : Activity() {
         public val KEY_PASSWORD = "Passwd"
         public val KEY_DATE = "DateOfBirth"
         public val KEY_GENDER = "Gender"
-        public val list : ArrayList<String> = ArrayList();
+        public var list : ArrayList<String> = ArrayList();
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
