@@ -11,7 +11,7 @@ import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -102,7 +102,9 @@ class MainActivity : ComponentActivity() {
         val password by viewModel.currentPassword
 
         Column(
-            modifier = Modifier.fillMaxSize().padding(24.dp),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text("Логотип", fontSize = 20.sp, modifier = Modifier.padding(top = 16.dp))
@@ -110,14 +112,18 @@ class MainActivity : ComponentActivity() {
                 value = email,
                 onValueChange = { viewModel.currentEmail.value = it },
                 label = { Text("Email") },
-                modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 16.dp)
             )
             OutlinedTextField(
                 value = password,
                 onValueChange = { viewModel.currentPassword.value = it },
                 label = { Text("Пароль") },
                 visualTransformation = PasswordVisualTransformation(),
-                modifier = Modifier.fillMaxWidth().padding(top = 8.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 8.dp)
             )
             Button(onClick = {
                 if (email.isEmpty() || password.isEmpty()) Toast.makeText(
@@ -156,7 +162,10 @@ class MainActivity : ComponentActivity() {
             }
 
         Column(
-            modifier = Modifier.fillMaxSize().padding(24.dp).verticalScroll(rememberScrollState()),
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp)
+                .verticalScroll(rememberScrollState()),
             horizontalAlignment = Alignment.CenterHorizontally
         ) {
             Text("Регистрация", style = MaterialTheme.typography.headlineMedium)
@@ -164,7 +173,9 @@ class MainActivity : ComponentActivity() {
                 value = email,
                 onValueChange = { email = it },
                 label = { Text("Email") },
-                modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 16.dp)
             )
             OutlinedTextField(
                 value = password,
@@ -195,7 +206,9 @@ class MainActivity : ComponentActivity() {
                 AsyncImage(
                     model = avatarUri,
                     contentDescription = "Аватар",
-                    modifier = Modifier.size(150.dp).padding(8.dp)
+                    modifier = Modifier
+                        .size(150.dp)
+                        .padding(8.dp)
                 )
             }
             Button(onClick = { pickMedia.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) }) {
@@ -219,7 +232,9 @@ class MainActivity : ComponentActivity() {
                         onRegisterSuccess()
                     }
                 },
-                modifier = Modifier.fillMaxWidth().padding(top = 16.dp)
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(top = 16.dp)
             ) { Text("Зарегистрироваться") }
             Button(onClick = onBack, modifier = Modifier.fillMaxWidth()) { Text("Назад") }
         }
@@ -235,7 +250,9 @@ class MainActivity : ComponentActivity() {
         val context = LocalContext.current
         var showDialog by remember { mutableStateOf(false) }
 
-        Column(modifier = Modifier.fillMaxSize().padding(24.dp)) {
+        Column(modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp)) {
             Button(
                 onClick = onNavigateToProfile,
                 modifier = Modifier.fillMaxWidth()
@@ -250,17 +267,31 @@ class MainActivity : ComponentActivity() {
                 modifier = Modifier.fillMaxWidth()
             ) { Text("Сообщить о проблеме") }
 
-            LazyColumn(modifier = Modifier.weight(1f).padding(vertical = 16.dp)) {
+            // Аналог ListView в Compose - это LazyColumn (вертикальный)
+            // или LazyRow (горизонтальный). Заменяем на LazyRow.
+            LazyRow(
+                modifier = Modifier
+                    .weight(1f)
+                    .padding(vertical = 16.dp),
+                horizontalArrangement = Arrangement.spacedBy(16.dp), // Отступ между карточками
+               // contentPadding = PaddingValues(horizontal = 16.dp) // Отступы по краям экрана
+            ) {
                 items(viewModel.userList) { user ->
-                    Card(modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
-                        Text(
-                            text = "ФИО: ${user.fio}\nEmail: ${user.email}\nПол: ${user.gender}\nДата рождения: ${user.dob}",
-                            modifier = Modifier.padding(16.dp)
-                        )
+                    Card(
+                        modifier = Modifier
+                            .fillParentMaxWidth(0.7f) // 70% от ширины экрана
+                            .fillMaxHeight(0.3f) // (Опционально) Можно задать высоту, чтобы карточки не растягивались на весь экран
+                            .padding(vertical = 4.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp)) {
+                            Text(
+                                text = "ФИО: ${user.fio}\nEmail: ${user.email}\nПол: ${user.gender}\nДата рождения: ${user.dob}",
+                                style = MaterialTheme.typography.bodyLarge
+                            )
+                        }
                     }
                 }
             }
-
             Button(
                 onClick = onLogout,
                 modifier = Modifier.fillMaxWidth()
@@ -300,7 +331,9 @@ class MainActivity : ComponentActivity() {
     @Composable
     fun ProfileScreen(viewModel: UserViewModel, onBack: () -> Unit) {
         val user = viewModel.userList.lastOrNull()
-        Column(modifier = Modifier.fillMaxSize().padding(24.dp)) {
+        Column(modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp)) {
             Text(
                 "Профиль",
                 style = MaterialTheme.typography.headlineMedium,
@@ -320,7 +353,9 @@ class MainActivity : ComponentActivity() {
 
     @Composable
     fun SettingsScreen(isDarkTheme: Boolean, onThemeToggle: () -> Unit, onBack: () -> Unit) {
-        Column(modifier = Modifier.fillMaxSize().padding(24.dp)) {
+        Column(modifier = Modifier
+            .fillMaxSize()
+            .padding(24.dp)) {
             Text(
                 "Настройки",
                 style = MaterialTheme.typography.headlineMedium,
